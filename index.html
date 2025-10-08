@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Tegar Putra Pratama</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #0ff2, transparent 30%),
+                  radial-gradient(circle at 80% 30%, #f0f, transparent 30%),
+                  linear-gradient(135deg, #0a0a0a, #141414);
+      background-size: 200% 200%;
+      animation: ledBg 25s ease-in-out infinite alternate; /* lebih lambat dan halus */
+      color: white;
+      overflow-x: hidden;
+    }
+
+    @keyframes ledBg {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      padding: 15px 50px;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 22px;
+      background: linear-gradient(90deg, #ff4d4d, #4dff91, #4db8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glowText 6s linear infinite;
+    }
+
+    @keyframes glowText {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color .3s;
+    }
+
+    nav a:hover {
+      color: #4db8ff;
+    }
+
+    section {
+      padding: 70px 50px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-pic {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid #00ffe0;
+      box-shadow: 0 0 20px #00ffe0;
+    }
+
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .intro-title {
+      font-size: 2.8rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 10px #a855f7;
+      margin-bottom: 8px;
+    }
+
+    .intro-subtitle {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+    }
+
+    .fancy-btn {
+      display: inline-block;
+      padding: 12px 28px;
+      font-size: 1rem;
+      color: #fff;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .fancy-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(79, 70, 229, 0.6);
+    }
+
+    /* Skills Section */
+    #skills h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 35px;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 25px;
+      justify-items: center;
+    }
+
+    .skill-card {
+      background: #1f1f1f;
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      transition: transform .3s ease, box-shadow .3s ease;
+      width: 120px;
+    }
+
+    .skill-card:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 30px rgba(0,255,255,0.3);
+    }
+
+    .skill-card i {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    /* Projects Section */
+    #projects h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: #1f1f1f;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .project-card img {
+      width: 100%;
+      display: block;
+      transition: transform 1s ease;
+    }
+
+    .project-card:hover {
+      transform: scale(1.04);
+      box-shadow: 0 20px 40px rgba(0,255,200,0.3);
+    }
+
+    .project-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .project-card h3 {
+      padding: 15px;
+    }
+
+    /* Contact */
+    #contact {
+      text-align: center;
+      padding-top: 70px;
+      padding-bottom: 50px;
+    }
+
+    .socials {
+      margin-top: 20px;
+    }
+
+    .socials a {
+      font-size: 28px;
+      margin: 0 10px;
+      color: white;
+      transition: transform .3s, color .3s;
+    }
+
+    .socials a:hover {
+      transform: scale(1.2);
+      color: #4db8ff;
+    }
+
+    footer {
+      background: #0a0a0a;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      color: #fff;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tegar Portfolio</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="about.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="profile-pic">
+        <img src="img/IMG_8807.JPG" alt="Foto Tegar">
+      </div>
+      <h1 class="intro-title">Hello, I'm Tegar</h1>
+      <p class="intro-subtitle">Web Developer | Programmer | Tech Enthusiast</p>
+      <button class="fancy-btn">View My Projects</button>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills">
+      <div class="skill-card"><i class="fa-brands fa-html5" style="color:#e34c26"></i><p>HTML</p></div>
+      <div class="skill-card"><i class="fa-brands fa-css3-alt" style="color:#264de4"></i><p>CSS</p></div>
+      <div class="skill-card"><i class="fa-brands fa-js" style="color:#f0db4f"></i><p>JavaScript</p></div>
+      <div class="skill-card"><i class="fa-brands fa-java" style="color:#f89820"></i><p>Java</p></div>
+      <div class="skill-card"><i class="fa-brands fa-python" style="color:#3776ab"></i><p>Python</p></div>
+      <div class="skill-card"><i class="fa-brands fa-php" style="color:#777bb3"></i><p>PHP</p></div>
+      <div class="skill-card"><i class="fa-brands fa-laravel" style="color:#ff2d20"></i><p>Laravel</p></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <img src="https://picsum.photos/500/300?random=1" alt="">
+        <h3>Portfolio Website</h3>
+      </div>
+      <div class="project-card">
+        <img src="img/Ecobank.png" alt="">
+        <h3>E-commerce Website</h3>
+      </div>
+      <div class="project-card">
+        <img src="https://picsum.photos/500/300?random=2" alt="">
+        <h3>School Management System</h3>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: tegar@example.com</p>
+    <div class="socials">
+      <a href="https://web.whatsapp.com/" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="https://instagram.com/username" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://github.com/23weqsszdzgv" target="_blank"><i class="fa-brands fa-github"></i></a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Tegar Putra Pratama | All Rights Reserved</p>
+  </footer>
+
+  <script>
+
+    const text = "Hello im Tegar";
+    let index = 0;
+    const typingtext = document.getElementById("typingtext");
+
+    function typeEffect() {
+      if (index < text.leght) {
+        typingtext.textContent += text.charAt (index);
+        index++;
+        setTimeout(tyeEffect,100);
+      }
+    }
+
+    window.addEventListener("load", typeEffect);
+
+    document.getElementById("viewprojects").addEventListener("click", () => {
+      document.body.style.backgorundPosition = '${scroll * 0.05}px ${scroll * 0.05}px';
+    })
+
+  </script>
+
+</body>
+</html>

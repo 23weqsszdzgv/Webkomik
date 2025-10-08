@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Skills</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 30px;
+      animation: glow 2s infinite alternate;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      width: 80%;
+      max-width: 900px;
+    }
+
+    .skill {
+      padding: 20px;
+      text-align: center;
+      border: 2px solid cyan;
+      border-radius: 15px;
+      font-size: 1.5rem;
+      color: cyan;
+      background: #000;
+      box-shadow: 0 0 15px cyan, inset 0 0 10px cyan;
+      animation: led 3s infinite alternate;
+    }
+
+    /* Animasi Glow untuk Judul */
+    @keyframes glow {
+      0% {
+        text-shadow: 0 0 5px cyan, 0 0 10px cyan, 0 0 20px cyan, 0 0 40px cyan;
+        color: cyan;
+      }
+      50% {
+        text-shadow: 0 0 2px cyan, 0 0 5px cyan, 0 0 10px cyan, 0 0 20px cyan;
+        color: #a7f6ff;
+      }
+      100% {
+        text-shadow: 0 0 5px cyan, 0 0 10px cyan, 0 0 20px cyan, 0 0 40px cyan;
+        color: cyan;
+      }
+    }
+
+    /* Animasi LED untuk Box Skill */
+    @keyframes led {
+      0%, 100% {
+        box-shadow: 0 0 10px cyan, inset 0 0 10px cyan;
+      }
+      50% {
+        box-shadow: 0 0 20px cyan, inset 0 0 20px cyan;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>My Skills</h1>
+  <div class="skills">
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">React.js</div>
+    <div class="skill">Laravel</div>
+    <div class="skill">Node.js</div>
+  </div>
+</body>
+</html>
